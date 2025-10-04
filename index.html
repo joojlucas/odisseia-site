@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OdisseIA • Tutor Agent AI</title>
+  <meta name="description" content="OdisseIA é uma startup focada em soluções de IA com LLMs, RAG e multiagentes. Projeto: Tutor Agent AI." />
+  <meta property="og:title" content="OdisseIA • Tutor Agent AI" />
+  <meta property="og:description" content="Soluções em IA com LLMs, RAG e multiagentes. Projeto candidato ao Epicentro da IA." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/logo.png" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0d10; --panel:#101319; --muted:#d1d5db; --text:#f8fafc; --brand:#22d3ee; --brand-2:#0ea5e9; --card:#0e1117; --stroke:#1f2430;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;background:radial-gradient(1200px 600px at 10% -10%, #0b2a3b 0, rgba(11,13,16,0) 60%),radial-gradient(1000px 500px at 110% 20%, #11213a 0, rgba(11,13,16,0) 55%),var(--bg);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:0 1.25rem}
+    header{position:sticky;top:0;background:rgba(11,13,16,.7);backdrop-filter:blur(10px);border-bottom:1px solid var(--stroke);z-index:50}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0}
+    .brand{display:flex;align-items:center;gap:.75rem}
+    .brand img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(34,211,238,.3))}
+    .brand strong{font-weight:900;letter-spacing:.2px}
+    .badge{font-size:.75rem;border:1px solid #1d2533;border-radius:999px;padding:.25rem .6rem;color:#cbd5e1;background:#0d121a}
+    nav ul{display:flex;gap:1rem;list-style:none;padding:0;margin:0}
+    nav a{padding:.55rem .75rem;border-radius:.6rem;color:#cbd5e1}
+    nav a:hover{background:#0f1520;color:#fff}
+    .menu-btn{display:none;background:#0f172a;border:1px solid #20293a;color:#e2e8f0;border-radius:.6rem;padding:.5rem .7rem}
+    @media (max-width:880px){
+      nav ul{display:none}
+      .menu-btn{display:inline-flex}
+      .mobile{display:none;flex-direction:column;gap:.4rem;padding:.6rem 0}
+      .mobile a{display:block;padding:.65rem;border-radius:.6rem;border:1px solid #1f2836;background:#0e1420}
+    }
+    /* Hero */
+    .hero{padding:5.5rem 0 3rem;border-bottom:1px solid var(--stroke)}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center}
+    @media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
+    .kicker{display:inline-flex;align-items:center;gap:.5rem;background:#0e1522;border:1px solid #1b2433;color:#a5b4fc;border-radius:999px;padding:.4rem .7rem;font-weight:600;font-size:.8rem}
+    .kicker span{display:inline-block;width:.45rem;height:.45rem;background:linear-gradient(120deg,var(--brand),var(--brand-2));border-radius:50%;box-shadow:0 0 0 .2rem rgba(34,211,238,.15)}
+    h1{font-size:clamp(2rem,6vw,3.2rem);margin:.6rem 0 1rem;line-height:1.05}
+    .lead{font-size:1.05rem;color:#cbd5e1;max-width:60ch}
+    .cta{display:flex;gap:.8rem;margin-top:1.4rem}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1rem;border-radius:.8rem;border:1px solid #1e2635;background:#0f1623;color:#e2e8f0;font-weight:700}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));border:none;color:#001723}
+    .btn:hover{transform:translateY(-1px)}
+    .hero-card{background:linear-gradient(180deg,#0d1117,#0c1016);border:1px solid #1f2633;border-radius:1.2rem;padding:1.2rem}
+    .hero-card h3{margin:.2rem 0 .6rem}
+    .pill{display:inline-block;font-size:.75rem;color:#a5b4fc;background:#11172a;border:1px solid #1e2640;border-radius:999px;padding:.25rem .55rem;margin:.25rem .25rem .25rem 0}
+    /* Sections */
+    section{padding:3.5rem 0;border-bottom:1px solid var(--stroke)}
+    h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:0 0 1rem}
+    .muted{color:#cbd5e1}
+    .grid{display:grid;gap:1rem}
+    .grid-2{grid-template-columns:1fr 1fr}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    @media (max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}}
+    .card{background:#0d121a;border:1px solid #1f2836;border-radius:1rem;padding:1rem}
+    .tiny{font-size:.9rem}
+    .list{margin:.5rem 0 0 0;padding-left:1.1rem}
+    .list li{margin:.35rem 0}
+    .chip{display:inline-flex;align-items:center;gap:.4rem;background:#0b1220;border:1px solid #202b3d;color:#cbd5e1;border-radius:999px;padding:.35rem .6rem;margin:.25rem .3rem .25rem 0}
+    .chip svg{width:14px;height:14px}
+    .team{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    @media (max-width:900px){.team{grid-template-columns:1fr}}
+    .member{background:#0d121a;border:1px solid #1f2836;border-radius:1rem;padding:1rem;display:flex;gap:1rem;align-items:center}
+    .avatar{width:56px;height:56px;border-radius:50%;background:#0e1726;border:1px solid #223047;display:grid;place-items:center;font-weight:800;color:#7dd3fc}
+    /* Footer */
+    footer{padding:2rem 0;color:#a3aab7}
+    .foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--stroke);padding-top:1rem}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Logo OdisseIA" />
+        <strong>OdisseIA</strong>
+        <span class="badge">Startup • IA</span>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰ Menu</button>
+      <nav>
+        <ul id="menu">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#projeto">Projeto</a></li>
+          <li><a href="#alinhamento">Alinhamento</a></li>
+          <li><a href="#equipe">Equipe</a></li>
+          <li><a href="#certificados">Certificados</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+        <div class="mobile" id="mobile"></div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <div class="kicker"><span></span> Tutor Agent AI</div>
+        <h1>Navegando o futuro com <span style="background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent">Agentes Inteligentes</span></h1>
+        <p class="lead">A <strong>OdisseIA</strong> desenvolve soluções em Inteligência Artificial com <em>LLMs</em>, <em>RAG</em> e <em>multiagentes</em>. Nosso MVP <strong>Tutor Agent AI</strong> foca em aprendizagem personalizada e colaboração entre agentes especializados.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projeto">Conheça o projeto</a>
+          <a class="btn" href="#alinhamento">Como atendemos o Edital</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <h3>Stack do MVP</h3>
+        <div>
+          <span class="pill">Langflow</span>
+          <span class="pill">ChromaDB</span>
+          <span class="pill">LangGraph / CrewAI</span>
+          <span class="pill">GPT‑4o‑mini</span>
+          <span class="pill">Llama 3</span>
+          <span class="pill">Mistral</span>
+        </div>
+        <p class="tiny muted" style="margin-top:.6rem">Foco em baixo custo, escalabilidade e flexibilidade para protótipos e futuras aplicações em produção.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section id="sobre">
+    <div class="container grid grid-2">
+      <div>
+        <h2>Sobre a OdisseIA</h2>
+        <p class="muted">Startup nascida na UFG dedicada à criação de soluções de IA acessíveis e de alto impacto. Atuamos com LLMs, recuperação de contexto e arquiteturas multiagentes para 
+          aplicações educacionais e corporativas.</p>
+        <ul class="list">
+          <li><strong>Missão:</strong> democratizar soluções robustas de IA.</li>
+          <li><strong>Visão:</strong> ser referência nacional em agentes inteligentes.</li>
+          <li><strong>Valores:</strong> inovação, ética, colaboração e impacto.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>O que entregamos</h3>
+        <ul class="list">
+          <li>MVP RAG funcional (Langflow + ChromaDB).</li>
+          <li>Pipeline multiagente de exemplo (LangGraph/CrewAI).</li>
+          <li>Relatório comparativo de modelos (custo, desempenho, aplicabilidade).</li>
+        </ul>
+        <div style="margin-top:.6rem">
+          <span class="chip">Respostas ≤ 5 s</span>
+          <span class="chip">Criptografia em trânsito e repouso</span>
+          <span class="chip">Interface de prototipagem no Langflow</span>
+          <span class="chip">Disponibilidade ≥ 99%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projeto -->
+  <section id="projeto">
+    <div class="container">
+      <h2>Tutor Agent AI – Escopo do Projeto</h2>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Objetivo 1</h3>
+          <p class="muted">Implementar um protótipo funcional de sistema RAG com Langflow e base vetorial em até <strong>2 meses</strong>.</p>
+        </div>
+        <div class="card">
+          <h3>Objetivo 2</h3>
+          <p class="muted">Avaliar modelos (OpenAI, Anthropic, Llama, Mistral) por custo, desempenho e aplicabilidade.</p>
+        </div>
+        <div class="card">
+          <h3>Objetivo 3</h3>
+          <p class="muted">Desenvolver um <strong>pipeline multiagente</strong> (LangGraph ou CrewAI) para colaboração entre agentes.</p>
+        </div>
+      </div>
+      <div class="grid grid-2" style="margin-top:1rem">
+        <div class="card">
+          <h3>Requisitos Funcionais</h3>
+          <ul class="list">
+            <li>RF001 – Recuperação de contexto via base vetorial.</li>
+            <li>RF002 – Integração com diferentes LLMs para comparação.</li>
+            <li>RF003 – Fluxo multiagente com pelo menos <strong>2 agentes</strong>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Não Funcionais</h3>
+          <ul class="list">
+            <li>Desempenho: respostas em até 5s.</li>
+            <li>Segurança: criptografia em trânsito e repouso.</li>
+            <li>Usabilidade: prototipagem no Langflow.</li>
+            <li>Confiabilidade: disponibilidade mínima de 99%.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <h3>Cronograma Estimado</h3>
+        <p class="muted tiny">Planejamento (01–15/10/2025) • Desenvolvimento (16/10–15/11) • Testes (16–30/11) • Implantação (01–15/12)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alinhamento ao Edital -->
+  <section id="alinhamento">
+    <div class="container">
+      <h2>Como atendemos ao Edital Epicentro da IA</h2>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Tecnologia</h3>
+          <p class="muted">Arquitetura com LLMs + RAG + multiagentes, documentação técnica e artigo científico ao final da incubação.</p>
+        </div>
+        <div class="card">
+          <h3>Produto</h3>
+          <p class="muted">MVP validado, demonstrando ajuste problema‑solução e base para monetização futura.</p>
+        </div>
+        <div class="card">
+          <h3>Equipe Técnica</h3>
+          <p class="muted">Time multidisciplinar com dedicação e apoio de mentores e comunidade UFG.</p>
+        </div>
+        <div class="card">
+          <h3>Mercado</h3>
+          <p class="muted">Demanda por tutoria inteligente em educação e capacitação corporativa. 
+          Estratégia <em>go‑to‑market</em> com pilotos B2B e licenças SaaS.</p>
+        </div>
+        <div class="card">
+          <h3>Presença Institucional</h3>
+          <p class="muted">Site público, repositório Git e materiais de apresentação para a banca e Demoday.</p>
+        </div>
+        <div class="card">
+          <h3>Plano de Riscos</h3>
+          <ul class="list tiny">
+            <li>Custos de API → limites e modelos open‑source.</li>
+            <li>Dependência externa → alternativas (Chroma, Llama).</li>
+            <li>Complexidade multiagentes → começar simples e iterar.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tiny muted" style="margin-top:.75rem">*Detalhes do programa, fases e critérios estão descritos no edital público.
+      </p>
+    </div>
+  </section>
+
+  <!-- Equipe -->
+  <section id="equipe">
+    <div class="container">
+      <h2>Equipe Idealizadora</h2>
+      <div class="team">
+        <div class="member">
+          <div class="avatar">JL</div>
+          <div>
+            <strong>João Lucas Rodrigues Soares</strong>
+            <div class="muted tiny">Aluno de Ciência da Computação • UFG</div>
+          </div>
+        </div>
+        <div class="member">
+          <div class="avatar">MV</div>
+          <div>
+            <strong>Michael Vinicius Gomes da Silva</strong>
+            <div class="muted tiny">Bacharelado em IA • UFG</div>
+          </div>
+        </div>
+        <div class="member">
+          <div class="avatar">H</div>
+          <div>
+            <strong>Henrick</strong>
+            <div class="muted tiny">Bacharelado em IA • UFG</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificados -->
+  <section id="certificados">
+    <div class="container">
+      <h2>Certificados: regras práticas</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Campos obrigatórios</h3>
+          <ul class="list">
+            <li>Nome completo do participante e CPF (para controle interno).</li>
+            <li>Carga horária, data, local e tipo do evento (workshop, curso etc.).</li>
+            <li>Descrição objetiva da atividade e competências desenvolvidas.</li>
+            <li>Assinatura digital do responsável (ou dupla assinatura).</li>
+            <li>Código/QR para verificação de autenticidade.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Boas práticas</h3>
+          <ul class="list">
+            <li>Controle de presença (≥ 75%) e registro das horas.</li>
+            <li>Numeração única e registro em planilha ou sistema.</li>
+            <li>Modelo visual padronizado + acessível (PDF/A‑1, fonte legível).</li>
+            <li>Política de dados conforme LGPD e guarda de evidências.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tiny muted" style="margin-top:.6rem">Observação: regras específicas podem variar por instituição; para fins oficiais, seguir exigências do órgão solicitante.</p>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato">
+    <div class="container grid grid-2">
+      <div>
+        <h2>Fale com a OdisseIA</h2>
+        <p class="muted">Interessado em apoiar, mentorar ou testar nosso MVP? Envie uma mensagem.</p>
+        <p class="tiny">Email: <a href="mailto:contato@odisseia.ai">contato@odisseia.ai</a> (exemplo) • GitHub/LinkedIn podem ser adicionados.</p>
+      </div>
+      <form class="card" name="contato" method="post" action="mailto:contato@odisseia.ai" enctype="text/plain" onsubmit="alert('Obrigado!');">
+        <label>Nome<br><input required type="text" name="nome" style="width:100%;padding:.7rem;border-radius:.6rem;border:1px solid #223047;background:#0a0f19;color:#e2e8f0"></label>
+        <br><br>
+        <label>E‑mail<br><input required type="email" name="email" style="width:100%;padding:.7rem;border-radius:.6rem;border:1px solid #223047;background:#0a0f19;color:#e2e8f0"></label>
+        <br><br>
+        <label>Mensagem<br><textarea required name="mensagem" rows="5" style="width:100%;padding:.7rem;border-radius:.6rem;border:1px solid #223047;background:#0a0f19;color:#e2e8f0"></textarea></label>
+        <br>
+        <button class="btn primary" type="submit">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot">
+      <div class="brand"><img src="assets/logo.png" alt="Logo OdisseIA"><strong>OdisseIA</strong></div>
+      <div class="tiny">© <span id="year"></span> OdisseIA. Todos os direitos reservados.</div>
+    </div>
+  </footer>
+
+  <script>
+    // ano
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // menu móvel
+    const btn = document.getElementById('menuBtn');
+    const menu = document.getElementById('menu');
+    const mobile = document.getElementById('mobile');
+    btn?.addEventListener('click', ()=>{
+      if(mobile.style.display === 'flex'){ mobile.style.display='none'; return; }
+      mobile.innerHTML = Array.from(menu.querySelectorAll('a')).map(a => `<a href="${a.getAttribute('href')}">${a.textContent}</a>`).join('');
+      mobile.style.display='flex';
+    });
+
+    // fechar mobile ao clicar
+    mobile?.addEventListener('click', (e)=>{
+      if(e.target.tagName === 'A') mobile.style.display='none'
+    });
+  </script>
+</body>
+</html>
